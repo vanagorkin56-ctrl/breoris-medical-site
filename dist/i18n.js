@@ -265,9 +265,9 @@
   Object.assign(dictionaries.en, {"Залиште заявку онлайн — адміністратор Breoris Medical зв’яжеться з вами щодо оформлення декларації.": "Submit a request online. A Breoris Medical administrator will contact you about arranging your declaration.", "Залишити заявку": "Leave a request"});
   Object.assign(dictionaries.en, {
     'Відео про клініку': 'Clinic video',
-    'Познайомтеся з командою та зазирніть у кабінети Breoris Medical.': 'Meet the team and take a look inside Breoris Medical.',
-    'Дивитися відео': 'Play video',
-    'Не вдалося завантажити відео. Спробуйте ще раз.': 'The video could not be loaded. Try again.'
+    'Дивитися відео про клініку': 'Watch the clinic video',
+    'Закрити відео': 'Close video',
+    'Відкрити відео окремо': 'Open video separately'
   });
   window.BreorisLocale = { get language(){return language}, t(value){return dictionaries[language]?.[value] || value}, setLanguage, translateTree };
   document.addEventListener('change', event => { if (event.target.matches('.language-select')) setLanguage(event.target.value); });

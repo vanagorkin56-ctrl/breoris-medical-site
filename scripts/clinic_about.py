@@ -25,6 +25,43 @@ def render():
         ('Breoris Medical — простір, де ваше здоров’я отримує увагу, на яку заслуговує.',
          'Breoris Medical — a space where your health receives the attention it deserves.')
     ]
-    services = ''.join(copy_block('p', 'clinic-about-paragraph', uk, en) for uk, en in paragraphs)
-    specialties = ''
-    return f'''<!-- home-about:start --><section class="home-clinic section" id="pro-nas" aria-labelledby="clinic-about-title"><div class="clinic-about-inner"><div class="clinic-about-heading"><p class="direction-eyebrow">Про клініку</p>{title.replace('class="clinic-about-title"', 'class="clinic-about-title" id="clinic-about-title"')}</div><div class="clinic-about-layout"><figure class="clinic-about-photo"><img src="assets/campaigns/reception.jpg" alt="Фото клініки Breoris Medical" width="960" height="1280" loading="lazy"></figure><div class="clinic-about-copy">{lead}<div class="clinic-about-body">{services}{specialties}</div><a class="text-link" href="#poslugi">Переглянути послуги <span aria-hidden="true">↗</span></a></div></div></div></section><!-- home-about:end -->'''
+    intro, *details = [copy_block('p', 'clinic-about-paragraph', uk, en) for uk, en in paragraphs]
+    details_markup = ''.join(details)
+    return f'''<!-- home-about:start -->
+<section class="home-clinic section clinic-about-with-video" id="pro-nas" aria-labelledby="clinic-about-title">
+  <div class="clinic-intro-inner">
+    <div class="clinic-intro-feature">
+      <div class="clinic-intro-copy">
+        <p class="direction-eyebrow">Про клініку</p>
+        {title.replace('class="clinic-about-title"', 'class="clinic-about-title" id="clinic-about-title"')}
+        {lead}
+        {intro}
+      </div>
+      <a class="clinic-film-cover" href="assets/campaigns/clinic-video.mp4">
+        <img src="assets/campaigns/reception.jpg" alt="" width="960" height="1280" loading="lazy" decoding="async">
+        <span class="clinic-film-action">
+          <span class="clinic-film-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" focusable="false"><path d="M8 5v14l11-7z"/></svg>
+          </span>
+          <span>Дивитися відео про клініку</span>
+          <span class="clinic-film-length" aria-hidden="true">0:58</span>
+        </span>
+      </a>
+    </div>
+    <div class="clinic-intro-details">{details_markup}</div>
+    <a class="text-link clinic-intro-services" href="#poslugi">Переглянути послуги <span aria-hidden="true">↗</span></a>
+  </div>
+  <dialog class="clinic-film-dialog" aria-labelledby="clinic-film-title">
+    <div class="clinic-film-head">
+      <h3 id="clinic-film-title">Відео про клініку</h3>
+      <form method="dialog">
+        <button type="submit" class="clinic-film-close" aria-label="Закрити відео" autofocus>
+          <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </form>
+    </div>
+    <video controls playsinline preload="none" poster="assets/campaigns/clinic-video-poster.jpg" aria-labelledby="clinic-film-title"></video>
+    <p class="clinic-film-error" role="status" hidden><a href="assets/campaigns/clinic-video.mp4">Відкрити відео окремо</a></p>
+  </dialog>
+</section>
+<!-- home-about:end -->'''
