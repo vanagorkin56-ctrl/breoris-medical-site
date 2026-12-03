@@ -33,6 +33,8 @@
   text-wrap: initial;
 }
 
+.clinic-intro-copy .clinic-about-title .text-focus { white-space: nowrap; }
+
 .home-clinic .clinic-intro-copy .clinic-about-lead {
   padding: 0;
   border: 0;
@@ -64,6 +66,7 @@
   border-radius: 22px;
   background: #193c63;
   text-decoration: none;
+  scroll-margin-top: 116px;
 }
 
 .clinic-film-cover img,

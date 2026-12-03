@@ -37,7 +37,7 @@ def render():
         {lead}
         {intro}
       </div>
-      <a class="clinic-film-cover" href="assets/campaigns/clinic-video.mp4">
+      <a id="clinic-video" class="clinic-film-cover" href="assets/campaigns/clinic-video.mp4">
         <img src="assets/campaigns/reception.jpg" alt="" width="960" height="1280" loading="lazy" decoding="async">
         <span class="clinic-film-action">
           <span class="clinic-film-play" aria-hidden="true">
