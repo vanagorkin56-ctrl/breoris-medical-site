@@ -44,8 +44,7 @@
   line-height: 1.35;
 }
 
-.home-clinic .clinic-intro-copy .clinic-about-paragraph,
-.home-clinic .clinic-intro-details .clinic-about-paragraph {
+.home-clinic .clinic-intro-copy .clinic-about-paragraph {
   max-width: 62ch;
   margin: 0;
   color: #354552;
@@ -53,6 +52,8 @@
   line-height: 1.58;
   text-wrap: pretty;
 }
+
+.home-clinic .clinic-intro-description p + p { margin-top: 12px; }
 
 .clinic-film-cover {
   position: relative;
@@ -80,7 +81,7 @@
 
 .clinic-film-cover img {
   object-fit: cover;
-  object-position: 50% 62%;
+  object-position: 50% 51%;
   transition: transform 350ms ease-out;
 }
 
@@ -135,15 +136,6 @@
 @media (hover: hover) {
   .clinic-film-cover:hover img { transform: scale(1.035); }
   .clinic-film-cover:hover .clinic-film-play { background: #e3f5f4; }
-}
-
-.clinic-intro-details {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px clamp(32px, 6vw, 90px);
-  margin-top: clamp(28px, 4vw, 50px);
-  padding-top: clamp(24px, 3vw, 36px);
-  border-top: 1px solid #bfd1df;
 }
 
 .clinic-about-with-video .clinic-intro-services {
@@ -213,10 +205,7 @@
     width: calc(100% - 36px);
     padding-block: 36px 34px;
   }
-  .clinic-intro-feature,
-  .clinic-intro-details { grid-template-columns: minmax(0, 1fr); }
-  .clinic-intro-feature { gap: 24px; }
-  .clinic-intro-details { gap: 14px; }
+  .clinic-intro-feature { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .home-clinic .clinic-intro-copy .direction-eyebrow { margin-bottom: 12px; }
   .home-clinic .clinic-intro-copy .clinic-about-title {
     max-width: 16ch;

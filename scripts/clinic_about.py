@@ -13,20 +13,14 @@ def render():
     lead = copy_block('p', 'clinic-about-lead',
                       'Breoris Medical — медицина, в центрі якої людина.',
                       'Breoris Medical — medicine with people at its heart.')
-    paragraphs = [
-        ('Ми створили сучасний медичний простір у самому серці Дніпра, де професіоналізм лікарів поєднується з турботою, комфортом та щирою увагою до кожного пацієнта.',
-         'We have created a modern medical space in the heart of Dnipro, where medical expertise meets care, comfort and personal attention for every patient.'),
-        ('Наш підхід — бачити не лише окремі симптоми, а людину в цілому. Ми об’єднуємо досвід лікарів різних спеціальностей, сучасну діагностику та комплексний підхід до вирішення проблем зі здоров’ям.',
-         'Our approach is to see the whole person, beyond individual symptoms. We bring together doctors from different specialties, modern diagnostics and a comprehensive approach to health concerns.'),
-        ('Наші ключові напрями: сучасна неврологія та реабілітація, жіноче й чоловіче здоров’я, кардіологія, ендокринологія, гастроентерологія, УЗД, лабораторна діагностика та профілактичні програми.',
-         'Our key areas: modern neurology and rehabilitation, women’s and men’s health, cardiology, endocrinology, gastroenterology, ultrasound, laboratory diagnostics and preventive programmes.'),
-        ('Ми приділяємо увагу кожній деталі — від першого знайомства до діагностики, лікування та відновлення.',
-         'We pay attention to every detail — from your first visit through diagnosis, treatment and recovery.'),
-        ('Breoris Medical — простір, де ваше здоров’я отримує увагу, на яку заслуговує.',
-         'Breoris Medical — a space where your health receives the attention it deserves.')
-    ]
-    intro, *details = [copy_block('p', 'clinic-about-paragraph', uk, en) for uk, en in paragraphs]
-    details_markup = ''.join(details)
+    intro = copy_block(
+        'p', 'clinic-about-paragraph',
+        'Breoris Medical об’єднує лікарів різних спеціальностей в одному просторі. Тут можна отримати консультацію, пройти діагностику, лікування та реабілітацію.',
+        'Breoris Medical brings doctors from different specialties together in one place. You can receive a consultation, undergo diagnostic tests and get treatment and rehabilitation.')
+    services = copy_block(
+        'p', 'clinic-about-paragraph',
+        'Наші напрями — неврологія, жіноче й чоловіче здоров’я, кардіологія, ендокринологія та гастроентерологія. У клініці також доступні УЗД, лабораторні дослідження та профілактичні програми.',
+        'Our specialties include neurology, women’s and men’s health, cardiology, endocrinology and gastroenterology. The clinic also offers ultrasound, laboratory tests and preventive programmes.')
     return f'''<!-- home-about:start -->
 <section class="home-clinic section clinic-about-with-video" id="pro-nas" aria-labelledby="clinic-about-title">
   <div class="clinic-intro-inner">
@@ -35,10 +29,11 @@ def render():
         <p class="direction-eyebrow">Про клініку</p>
         {title.replace('class="clinic-about-title"', 'class="clinic-about-title" id="clinic-about-title"')}
         {lead}
-        {intro}
+        <div class="clinic-intro-description">{intro}{services}</div>
+        <a class="text-link clinic-intro-services" href="#poslugi">Переглянути послуги <span aria-hidden="true">↗</span></a>
       </div>
       <a id="clinic-video" class="clinic-film-cover" href="assets/campaigns/clinic-video.mp4">
-        <img src="assets/campaigns/reception.jpg" alt="" width="960" height="1280" loading="lazy" decoding="async">
+        <img src="assets/campaigns/clinic-film-cover.jpg" alt="" width="506" height="900" loading="lazy" decoding="async">
         <span class="clinic-film-action">
           <span class="clinic-film-play" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" focusable="false"><path d="M8 5v14l11-7z"/></svg>
@@ -48,8 +43,6 @@ def render():
         </span>
       </a>
     </div>
-    <div class="clinic-intro-details">{details_markup}</div>
-    <a class="text-link clinic-intro-services" href="#poslugi">Переглянути послуги <span aria-hidden="true">↗</span></a>
   </div>
   <dialog class="clinic-film-dialog" aria-labelledby="clinic-film-title">
     <div class="clinic-film-head">
