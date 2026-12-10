@@ -39,7 +39,7 @@ if 'editorial-accents.js' not in s:s=s.replace('</body>','<script src="editorial
 if 'home-campaign.css' not in s:s=s.replace('</head>','<link rel="stylesheet" href="home-campaign.css"></head>')
 s=re.sub(r'home-campaign.css(?:\?[^" ]+)?', 'home-campaign.css?v=20261203-brief',s)
 s=re.sub(r'home-directions.js\?[^" ]+', 'home-directions.js?v=20261113-ekopfo1',s)
-s=re.sub(r'i18n.js\?[^" ]+', 'i18n.js?v=20261203-brief',s)
+s=re.sub(r'i18n.js\?[^" ]+', 'i18n.js?v=20261210-neurology',s)
 if 'clinic-video.css' not in s:s=s.replace('</head>','<link rel="stylesheet" href="clinic-video.css"></head>')
 if 'clinic-video.js' not in s:s=s.replace('</body>','<script src="clinic-video.js" defer></script></body>')
 s=re.sub(r'clinic-video.css(?:\?[^" ]+)?', 'clinic-video.css?v=20261203-brief',s)

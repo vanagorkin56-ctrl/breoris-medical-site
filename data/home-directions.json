@@ -5,7 +5,7 @@
     "portrait": false,
     "uk": {
       "title": "Центр сучасної неврології",
-      "intro": "Діагностика, лікування та реабілітація під керівництвом медичного директора Наталії Валеріївни Томах.",
+      "intro": "Діагностика й лікування неврологічних захворювань, реабілітація пацієнтів. Центр очолює медичний директор Наталія Валеріївна Томах.",
       "alt": "Рекламна сцена консультації з образом Наталії Томах",
       "caption": "Наталія Томах · лікар-невролог",
       "paragraphs": [
@@ -18,7 +18,7 @@
     },
     "en": {
       "title": "Centre for modern neurology",
-      "intro": "Diagnosis, treatment and rehabilitation led by Medical Director Nataliia Tomakh.",
+      "intro": "Diagnosis and treatment of neurological conditions, and patient rehabilitation. The centre is led by Medical Director Nataliia Tomakh.",
       "alt": "Promotional consultation scene featuring the likeness of Nataliia Tomakh",
       "caption": "Nataliia Tomakh · neurologist",
       "paragraphs": [
@@ -40,7 +40,7 @@
         ],
         "caption": "Коли звернутися до невролога",
         "alt": "Концептуальний профіль жінки за матовим склом у блакитному світлі.",
-        "mobileIntro": "Діагностика, лікування та реабілітація. Медичний директор — Наталія Томах."
+        "mobileIntro": "Діагностика й лікування неврологічних захворювань, реабілітація пацієнтів. Центр очолює медичний директор Наталія Валеріївна Томах."
       },
       "en": {
         "question": "Headache?",
@@ -49,7 +49,7 @@
         ],
         "caption": "When to see a neurologist",
         "alt": "Conceptual profile of a woman behind frosted glass in blue light.",
-        "mobileIntro": "Diagnosis, treatment and rehabilitation led by Medical Director Nataliia Tomakh."
+        "mobileIntro": "Diagnosis and treatment of neurological conditions, and patient rehabilitation. The centre is led by Medical Director Nataliia Tomakh."
       }
     }
   },

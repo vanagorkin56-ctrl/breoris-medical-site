@@ -1,7 +1,7 @@
 /* Shared contact disclosure and accessible navigation, November 2026. */
 (() => {
  const header=document.querySelector('.header');if(!header)return;
- const words={uk:{address:'м. Дніпро, вул. Української Добровольчої армії, 2-Б',hours:'Пн–Пт 08:00–18:00 · Сб 08:00–14:00',show:'Показати номер телефону',hide:'Сховати номер телефону',call:'Зателефонувати'},en:{address:'Dnipro, 2-B Ukrainskoi Dobrovolchoi Armii St',hours:'Mon–Fri 08:00–18:00 · Sat 08:00–14:00',show:'Show phone number',hide:'Hide phone number',call:'Call the clinic'}};
+ const words={uk:{contacts:'Контакти клініки',address:'м. Дніпро, вул. Української Добровольчої армії, 2-Б',weekdays:'Пн–Пт 08:00–18:00',saturday:'Сб 08:00–14:00',show:'Показати номер телефону',hide:'Сховати номер телефону',call:'Зателефонувати'},en:{contacts:'Clinic contacts',address:'Dnipro, 2-B Ukrainskoi Dobrovolchoi Armii St',weekdays:'Mon–Fri 08:00–18:00',saturday:'Sat 08:00–14:00',show:'Show phone number',hide:'Hide phone number',call:'Call the clinic'}};
  const language=()=>document.documentElement.lang==='en'?'en':'uk';
  const original=header.querySelector('.header-phone');
  let trigger,panel;
@@ -15,7 +15,7 @@
   document.addEventListener('focusin',event=>{if(!call.contains(event.target))close()});
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!panel.hidden){event.preventDefault();close(true)}});
  }
- function sync(){const copy=words[language()];document.querySelectorAll('[data-chrome-text]').forEach(el=>{el.textContent=copy[el.dataset.chromeText]||''});if(trigger)trigger.setAttribute('aria-label',copy[panel.hidden?'show':'hide']);}
+ function sync(){const copy=words[language()];document.querySelectorAll('[data-chrome-text]').forEach(el=>{el.textContent=copy[el.dataset.chromeText]||''});document.querySelector('.clinic-strip')?.setAttribute('aria-label',copy.contacts);if(trigger)trigger.setAttribute('aria-label',copy[panel.hidden?'show':'hide']);}
  new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});sync();
  // Direction pages use static translated navigation and the same booking module.
  if(document.body.classList.contains('direction-detail')){

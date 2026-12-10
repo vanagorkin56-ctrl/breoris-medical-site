@@ -1,9 +1,9 @@
 /* Clinic contact strip, readable navigation, and alternating brand surfaces. */
 .clinic-strip{background:#235b92;color:#fff;font-family:inherit;padding:8px max(4vw,20px)}
-.clinic-strip-inner{max-width:1560px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:38px;font-size:14px;line-height:1.5}
-.clinic-strip a,.strip-hours{display:flex;align-items:center;gap:10px;min-height:36px}
+.clinic-strip-inner{max-width:1560px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:44px;font-size:16px;line-height:1.4}
+.clinic-strip a,.strip-hours{display:flex;align-items:center;gap:10px;min-height:44px}
 .clinic-strip svg{width:21px;height:21px;flex-shrink:0;color:#a5e3df}
-.clinic-strip a:hover{text-decoration:underline;text-underline-offset:4px}.strip-phone{font-weight:600;white-space:nowrap}.strip-hours{white-space:nowrap}.strip-social{padding:6px}
+.clinic-strip a:hover{text-decoration:underline;text-underline-offset:4px}.strip-phone,.strip-hours{font-weight:600;white-space:nowrap}.strip-social{padding:6px}
 body .header nav{font-size:18px;font-weight:500;gap:24px}body .header #navigation a{min-height:48px;display:flex;align-items:center}
 body .header-actions{gap:18px}body .header{gap:24px}
 body .header .brand{display:block;line-height:0}
@@ -26,9 +26,14 @@ body:has(.direction-hero) .reviews{background:#cfe7e9}
 body:has(.direction-hero) .location{background:#f6f9fb}
 body:has(.direction-hero) .footer{background:#e0ecef}
 @media(min-width:1101px) and (max-width:1399px){body .header{padding-inline:3vw;gap:20px}body .header .brand{width:145px}body .header nav{font-size:17px;gap:18px}body .header-actions{gap:10px}}
-@media(max-width:1100px){.strip-address{display:none!important}.clinic-strip-inner{gap:14px}.clinic-strip .strip-social{display:none}}
+@media(max-width:1100px){.clinic-strip-inner{gap:16px;font-size:15px}.clinic-strip .strip-social{display:none}}
 @media(max-width:760px){
- .clinic-strip{padding:5px 16px}.clinic-strip-inner{min-height:30px;font-size:12px;gap:10px;justify-content:center}.clinic-strip a,.strip-hours{min-height:30px;gap:6px}.clinic-strip svg{width:16px;height:16px}.clinic-strip .strip-hours>span{font-size:11px;max-width:145px;white-space:normal;line-height:1.4}.clinic-strip .strip-hours svg{display:none}
+ .clinic-strip{padding:4px 12px}
+ .clinic-strip-inner{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);max-width:420px;column-gap:clamp(12px,4vw,24px);row-gap:0;font-size:14px}
+ .clinic-strip a,.strip-hours{gap:7px}.clinic-strip svg{width:16px;height:16px}
+ .strip-phone{justify-self:end}.strip-hours{justify-self:start}
+ .strip-hours-text{display:grid}.strip-hours-divider,.clinic-strip .strip-hours svg{display:none}
+ .clinic-strip .strip-address{grid-area:2 / 1 / 3 / -1;justify-content:center;min-height:34px;min-width:0;padding:3px 0 5px}
  body .header{height:72px;padding:8px 16px;gap:12px}body .header .brand{width:120px;flex:0 0 120px}body .header .brand img{height:auto;max-height:56px}
  body .header-actions{gap:8px}body .header-actions>.button{display:none}body .header-call-toggle{width:44px;height:44px}body .header nav{top:72px;font-size:20px}
  body .header .language-select{min-height:44px;width:48px;padding:8px 5px;font-size:13px}
@@ -36,7 +41,7 @@ body:has(.direction-hero) .footer{background:#e0ecef}
  body .header .menu-toggle{width:44px;min-width:44px;height:44px;padding:10px;border:1px solid #cfdee5;border-radius:50%}
  body .mobile-booking{background:#fff;border-top:1px solid #dce4e7}
 }
-@media(max-width:360px){body .header{height:64px;padding-inline:12px;gap:6px}body .header nav{top:64px}body .header .brand{width:100px;flex-basis:100px}body .header-actions{gap:4px}.clinic-strip{padding-inline:10px}.clinic-strip-inner{font-size:11px}.header-call-number{font-size:23px}}
+@media(max-width:360px){body .header{height:64px;padding-inline:12px;gap:6px}body .header nav{top:64px}body .header .brand{width:100px;flex-basis:100px}body .header-actions{gap:4px}.header-call-number{font-size:23px}}
 @media(prefers-reduced-motion:reduce){.header-call-panel{animation:none}.header-call-toggle{transition:none}}
 
 /* Selected words lead the eye; paragraphs keep a stable, readable colour. */

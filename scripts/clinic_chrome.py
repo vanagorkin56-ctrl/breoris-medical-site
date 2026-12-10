@@ -2,7 +2,7 @@
 import re
 from pathlib import Path
 
-VERSION = '20261113-responsive1'
+VERSION = '20261210-contacts'
 ICONS = {
  'phone':'<path d="M5 3h4l2 5-3 2a13 13 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2C10 21 3 14 3 5a2 2 0 0 1 2-2Z"/>',
  'pin':'<path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
@@ -15,8 +15,9 @@ def icon(name):
 def strip(lang='uk'):
  en=lang=='en'
  address='Dnipro, 2-B Ukrainskoi Dobrovolchoi Armii St' if en else 'м. Дніпро, вул. Української Добровольчої армії, 2-Б'
- hours='Mon–Fri 08:00–18:00 · Sat 08:00–14:00' if en else 'Пн–Пт 08:00–18:00 · Сб 08:00–14:00'
- return '<!-- clinic-strip:start --><aside class="clinic-strip" aria-label="'+('Clinic contacts' if en else 'Контакти клініки')+'"><div class="clinic-strip-inner"><a class="strip-phone" href="tel:+380975323664">'+icon('phone')+'<span translate="no">+380 97 532 36 64</span></a><a class="strip-address" href="https://www.google.com/maps/search/?api=1&amp;query=Breoris+Medical+Dnipro" target="_blank" rel="noopener noreferrer">'+icon('pin')+'<span data-chrome-text="address">'+address+'</span></a><span class="strip-hours">'+icon('clock')+'<span data-chrome-text="hours">'+hours+'</span></span><a class="strip-social" href="https://www.instagram.com/breoris_medical" target="_blank" rel="noopener noreferrer" aria-label="Instagram">'+icon('instagram')+'</a></div></aside><!-- clinic-strip:end -->'
+ weekdays='Mon–Fri 08:00–18:00' if en else 'Пн–Пт 08:00–18:00'
+ saturday='Sat 08:00–14:00' if en else 'Сб 08:00–14:00'
+ return '<!-- clinic-strip:start --><aside class="clinic-strip" aria-label="'+('Clinic contacts' if en else 'Контакти клініки')+'"><div class="clinic-strip-inner"><a class="strip-phone" href="tel:+380975323664">'+icon('phone')+'<span translate="no">+380 97 532 36 64</span></a><a class="strip-address" href="https://www.google.com/maps/search/?api=1&amp;query=Breoris+Medical+Dnipro" target="_blank" rel="noopener noreferrer">'+icon('pin')+'<span data-chrome-text="address">'+address+'</span></a><span class="strip-hours">'+icon('clock')+'<span class="strip-hours-text"><span data-chrome-text="weekdays">'+weekdays+'</span> <span class="strip-hours-divider" aria-hidden="true">·</span> <span data-chrome-text="saturday">'+saturday+'</span></span></span><a class="strip-social" href="https://www.instagram.com/breoris_medical" target="_blank" rel="noopener noreferrer" aria-label="Instagram">'+icon('instagram')+'</a></div></aside><!-- clinic-strip:end -->'
 
 def enhance(page,root='',lang='uk'):
  if '<header class="header"' not in page:return page
